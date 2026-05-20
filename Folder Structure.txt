@@ -1,0 +1,144 @@
+AI-Powered Cyberbullying Detection System
+==========================================
+Folder Structure (Monorepo)
+==========================================
+
+cyberbullying-detection/
+│
+├── frontend/                          # React + Tailwind CSS app
+│   ├── public/
+│   │   └── favicon.ico
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── ui/                    # Reusable base components
+│   │   │   │   ├── Button.jsx
+│   │   │   │   ├── Card.jsx
+│   │   │   │   ├── Badge.jsx
+│   │   │   │   ├── Modal.jsx
+│   │   │   │   ├── Input.jsx
+│   │   │   │   └── Loader.jsx
+│   │   │   ├── charts/                # Data visualization components
+│   │   │   │   ├── ToxicityMeter.jsx
+│   │   │   │   ├── PieChart.jsx
+│   │   │   │   ├── BarChart.jsx
+│   │   │   │   └── HeatmapChart.jsx
+│   │   │   ├── analysis/              # Core analysis components
+│   │   │   │   ├── TextAnalyzer.jsx
+│   │   │   │   ├── LiveTypingAnalysis.jsx
+│   │   │   │   ├── ConfidenceScore.jsx
+│   │   │   │   └── ResultCard.jsx
+│   │   │   ├── layout/
+│   │   │   │   ├── Navbar.jsx
+│   │   │   │   ├── Sidebar.jsx
+│   │   │   │   └── Footer.jsx
+│   │   │   └── admin/                 # Admin-only components
+│   │   │       ├── AdminDashboard.jsx
+│   │   │       ├── UserTable.jsx
+│   │   │       └── ReportsList.jsx
+│   │   ├── pages/
+│   │   │   ├── Home.jsx
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── History.jsx
+│   │   │   ├── Reports.jsx
+│   │   │   ├── Admin.jsx
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   ├── hooks/
+│   │   │   ├── useAuth.js
+│   │   │   ├── useAnalysis.js
+│   │   │   ├── useDebounce.js
+│   │   │   └── useTheme.js
+│   │   ├── services/
+│   │   │   ├── api.js                 # Axios instance + interceptors
+│   │   │   ├── auth.service.js
+│   │   │   └── analysis.service.js
+│   │   ├── store/                     # Zustand global state
+│   │   │   ├── authStore.js
+│   │   │   ├── analysisStore.js
+│   │   │   └── themeStore.js
+│   │   ├── utils/
+│   │   │   ├── formatters.js
+│   │   │   └── constants.js
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── tailwind.config.js
+│   ├── vite.config.js
+│   ├── index.html
+│   └── package.json
+│
+├── backend/                           # FastAPI application
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── routes/
+│   │   │   │   ├── auth.py            # /auth/login, /auth/register
+│   │   │   │   ├── analysis.py        # /analyze (main prediction endpoint)
+│   │   │   │   ├── history.py         # /history (detection history)
+│   │   │   │   ├── reports.py         # /reports (user reports)
+│   │   │   │   └── admin.py           # /admin (admin-only routes)
+│   │   │   └── deps.py                # Dependency injection (db, auth)
+│   │   ├── core/
+│   │   │   ├── config.py              # Settings loaded from .env
+│   │   │   ├── security.py            # JWT creation + password hashing
+│   │   │   └── database.py            # SQLAlchemy engine + session factory
+│   │   ├── models/                    # SQLAlchemy ORM models (database tables)
+│   │   │   ├── user.py
+│   │   │   ├── detection.py
+│   │   │   └── report.py
+│   │   ├── schemas/                   # Pydantic request/response schemas
+│   │   │   ├── user.py
+│   │   │   ├── analysis.py
+│   │   │   └── report.py
+│   │   ├── services/                  # Business logic layer
+│   │   │   ├── analysis_service.py    # Calls ML model, returns predictions
+│   │   │   ├── auth_service.py
+│   │   │   └── report_service.py
+│   │   └── main.py                    # FastAPI app factory, CORS, routers
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── .env.example
+│
+├── ml/                                # Machine learning pipeline
+│   ├── data/
+│   │   ├── raw/                       # Original downloaded datasets
+│   │   └── processed/                 # Cleaned and tokenized data
+│   ├── notebooks/                     # Jupyter notebooks for EDA
+│   │   ├── 01_eda.ipynb
+│   │   └── 02_experiments.ipynb
+│   ├── src/
+│   │   ├── preprocess.py              # Full NLP preprocessing pipeline
+│   │   ├── train.py                   # DistilBERT fine-tuning script
+│   │   ├── evaluate.py                # Model evaluation + metrics
+│   │   ├── predict.py                 # Inference wrapper used by backend
+│   │   └── urdu_support.py            # XLM-RoBERTa for Urdu language
+│   ├── models/                        # Saved model checkpoints (.pt files)
+│   ├── requirements_ml.txt
+│   └── config.yaml                    # Training hyperparameters
+│
+├── database/
+│   ├── schema.sql                     # Full MySQL table definitions
+│   ├── seed.py                        # Insert sample/test data
+│   └── migrations/                    # Alembic migration files
+│       ├── env.py
+│       └── versions/
+│
+├── docker/
+│   ├── docker-compose.yml             # Runs frontend + backend + MySQL + Nginx
+│   ├── nginx.conf                     # Reverse proxy config
+│   └── scripts/
+│       └── start.sh
+│
+├── docs/
+│   ├── README.md
+│   ├── API.md                         # All endpoint documentation
+│   ├── ARCHITECTURE.md                # System design diagrams
+│   ├── DATASETS.md                    # Dataset sources and explanation
+│   └── INSTALLATION.md
+│
+└── .github/
+    └── workflows/
+        └── ci.yml                     # GitHub Actions CI pipeline
+
+
+==========================================
+Total: 10 main directories, ~60 files
+==========================================

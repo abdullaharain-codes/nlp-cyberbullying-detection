@@ -1,0 +1,76 @@
+# ============================================================================
+# ML Directory Specific .gitignore
+# ============================================================================
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ── Training Data (Usually too large for GitHub) ──────────────────────────────
+data/raw/*.csv
+data/raw/*.txt
+data/raw/*.json
+data/raw/*.tsv
+data/processed/*.csv
+data/processed/*.txt
+data/processed/*.json
+
+# Keep README files in data directories
+!data/raw/README.md
+!data/processed/README.md
+
+# ── Model Files (Large files - Consider Git LFS) ──────────────────────────────
+# Uncomment these if your models are too large (>100MB)
+# models/*.bin
+# models/*.pt
+# models/*.pth
+# models/*.h5
+# models/distilbert_cyberbullying/pytorch_model.bin
+
+# Keep model configuration files
+!models/*/config.json
+!models/*/tokenizer_config.json
+!models/*/vocab.txt
+!models/*/special_tokens_map.json
+!models/*/tokenizer.json
+!models/*.json
+
+# ── Jupyter Notebooks ─────────────────────────────────────────────────────────
+notebooks/.ipynb_checkpoints/
+notebooks/*.ipynb_checkpoints
+
+# ── Training Logs ─────────────────────────────────────────────────────────────
+logs/
+runs/
+tensorboard/
+wandb/
+
+# ── Checkpoints ───────────────────────────────────────────────────────────────
+checkpoints/
+*.ckpt
+*.checkpoint
+
+# ── Temporary Training Files ──────────────────────────────────────────────────
+*.tmp
+*.cache
+cache/
+
+# ── Experiment Results ────────────────────────────────────────────────────────
+experiments/
+results/
+outputs/
+
+# ── Frontend Specific (MISSING IN YOURS) ──────────────────────────────────────
+node_modules/
+frontend/node_modules/
+.next/
+dist/
+build/
+
+# ── Machine Learning / Data Science (CRITICAL FOR YOUR REPO) ──────────────────
+ml/data/
+ml/models/
+*.safetensors
+*.pkl
+*.csv

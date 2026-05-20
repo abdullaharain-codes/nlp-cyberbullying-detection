@@ -1,0 +1,61 @@
+# ============================================================================
+# Backend Specific .gitignore
+# ============================================================================
+
+# ── Environment Variables (CRITICAL) ──────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# Keep example file
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# ── Database ──────────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+backup_*.sql
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Temporary ─────────────────────────────────────────────────────────────────
+*.tmp
+*.bak
+# ── Frontend Specific (MISSING IN YOURS) ──────────────────────────────────────
+node_modules/
+frontend/node_modules/
+.next/
+dist/
+build/
+
+# ── Machine Learning / Data Science (CRITICAL FOR YOUR REPO) ──────────────────
+ml/data/
+ml/models/
+*.safetensors
+*.pkl
+*.csv

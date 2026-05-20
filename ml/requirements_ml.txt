@@ -1,0 +1,37 @@
+# ============================================================
+# FILE: ml/requirements_ml.txt
+# Install with:  pip install -r requirements_ml.txt
+# ============================================================
+
+# ── NLP Core ────────────────────────────────────────────────
+nltk
+spacy
+emoji
+langdetect
+
+# ── HuggingFace / Deep Learning ─────────────────────────────
+transformers
+torch
+datasets
+accelerate
+sentence-transformers
+
+# ── Classical ML ─────────────────────────────────────────────
+scikit-learn
+numpy
+pandas
+
+# ── OCR + Voice ──────────────────────────────────────────────
+Pillow
+pytesseract
+SpeechRecognition
+
+# ── Export ───────────────────────────────────────────────────
+reportlab
+
+# ── Utilities ────────────────────────────────────────────────
+tqdm
+matplotlib
+seaborn
+pyyaml
+joblib

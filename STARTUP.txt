@@ -1,0 +1,194 @@
+================================================================================
+                    CYBERGUARD AI - QUICK START GUIDE
+================================================================================
+
+This guide will help you start the CyberGuard AI application quickly.
+
+================================================================================
+PREREQUISITES
+================================================================================
+
+Before starting, ensure you have:
+
+1. Python 3.8+ installed
+2. Node.js 16+ and npm installed
+3. MySQL Server running on localhost:3306
+4. All dependencies installed (see README.md for installation)
+
+================================================================================
+STEP 1: START MYSQL DATABASE
+================================================================================
+
+Make sure MySQL is running with the following credentials:
+  - Host: localhost
+  - Port: 3306
+  - Database: cyberbullying_db
+  - Username: root
+  - Password: StrongPassword123!
+
+If you need to change these, edit: backend/.env
+
+================================================================================
+STEP 2: START BACKEND SERVER
+================================================================================
+
+Open a terminal/command prompt and run:
+
+  cd backend
+  uvicorn app.main:app --reload --port 8000
+
+You should see:
+  ✓ [Startup] Creating database tables...
+  ✓ [DB] Tables OK ✓
+  ✓ [Startup] Preloading ML models into memory...
+  ✓ [ModelLoader] All models ready
+  ✓ [Startup] Ready ✓
+  ✓ Uvicorn running on http://127.0.0.1:8000
+
+Backend API will be available at: http://127.0.0.1:8000
+
+================================================================================
+STEP 3: START FRONTEND APPLICATION
+================================================================================
+
+Open a NEW terminal/command prompt and run:
+
+  cd frontend
+  npm run dev
+
+You should see:
+  ✓ VITE v5.x.x ready in XXX ms
+  ✓ Local: http://localhost:3000/
+
+Frontend will be available at: http://localhost:3000
+
+================================================================================
+STEP 4: ACCESS THE APPLICATION
+================================================================================
+
+1. Open your browser and go to: http://localhost:3000
+
+2. You will see the Login page
+
+3. Click "Register" to create a new account:
+   - Username: your_username
+   - Email: your_email@example.com
+   - Password: your_password (min 8 characters)
+
+4. After registration, you'll be automatically logged in
+
+5. You can now:
+   - Analyze text for cyberbullying/hate speech
+   - View detection history
+   - Generate reports
+   - Access admin panel (if superuser)
+
+================================================================================
+DEFAULT ADMIN ACCOUNT (Optional)
+================================================================================
+
+To create an admin account, run this SQL command in MySQL:
+
+  USE cyberbullying_db;
+  UPDATE users SET is_superuser = 1 WHERE username = 'your_username';
+
+Then restart the backend server.
+
+================================================================================
+TESTING THE SYSTEM
+================================================================================
+
+Quick Test:
+1. Go to "Analyze" page
+2. Enter text: "I hate you so much, you are disgusting"
+3. Click "Analyze"
+4. You should see:
+   - Label: Hate speech or Offensive
+   - Confidence score
+   - Token-level analysis
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: Backend won't start
+Solution: 
+  - Check if MySQL is running
+  - Verify database credentials in backend/.env
+  - Run: python test_backend.py
+
+Problem: Frontend won't start
+Solution:
+  - Check if Node.js is installed: node --version
+  - Reinstall dependencies: npm install
+  - Check if port 3000 is available
+
+Problem: "Cannot connect to backend"
+Solution:
+  - Make sure backend is running on port 8000
+  - Check backend/.env has correct settings
+  - Verify VITE_API_BASE in frontend/.env
+
+Problem: ML models not loading
+Solution:
+  - Run: python check_models.py
+  - Ensure all model files exist in ml/models/
+  - Check Python dependencies are installed
+
+Problem: Database errors
+Solution:
+  - Run: python fix_database.py
+  - Or run: python recreate_detections_table.py
+  - Restart backend after fixing
+
+================================================================================
+STOPPING THE APPLICATION
+================================================================================
+
+To stop the application:
+
+1. Stop Frontend: Press Ctrl+C in the frontend terminal
+2. Stop Backend: Press Ctrl+C in the backend terminal
+3. MySQL can keep running (or stop it if needed)
+
+================================================================================
+USEFUL COMMANDS
+================================================================================
+
+Test Backend:
+  python test_backend.py
+
+Test API:
+  python test_api.py
+
+Test ML Models:
+  python test_ml.py
+
+Check Models:
+  python check_models.py
+
+View API Documentation:
+  http://127.0.0.1:8000/docs (when backend is running)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+- Read README.md for detailed documentation
+- Check docs/DATASETS.md for information about training data
+- Explore the API at http://127.0.0.1:8000/docs
+- Review the code structure in Folder Structure.txt
+
+================================================================================
+SUPPORT
+================================================================================
+
+For issues or questions:
+1. Check the troubleshooting section above
+2. Review error logs in the terminal
+3. Check backend logs for detailed error messages
+4. Ensure all prerequisites are met
+
+================================================================================
+                            HAPPY ANALYZING!
+================================================================================

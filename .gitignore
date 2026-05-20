@@ -1,0 +1,306 @@
+# ============================================================================
+# CyberGuard AI - Root .gitignore
+# ============================================================================
+
+# ── Environment Variables (CRITICAL - NEVER COMMIT) ──────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+backend/.env
+frontend/.env
+
+# ── Python ────────────────────────────────────────────────────────────────────
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ── Node.js / Frontend ────────────────────────────────────────────────────────
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Production build
+frontend/dist/
+frontend/build/
+
+# Testing
+coverage/
+
+# Misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Machine Learning ──────────────────────────────────────────────────────────
+# Large model files (if not using Git LFS)
+# Uncomment if models are too large for GitHub
+# ml/models/*.bin
+# ml/models/*.pt
+# ml/models/*.pth
+# ml/models/*.h5
+# ml/models/*.pkl
+
+# Training data (usually too large)
+ml/data/raw/*.csv
+ml/data/raw/*.txt
+ml/data/raw/*.json
+ml/data/processed/*.csv
+ml/data/processed/*.txt
+
+# Jupyter notebook checkpoints
+ml/notebooks/.ipynb_checkpoints/
+
+# TensorBoard logs
+ml/logs/
+ml/runs/
+
+# ── Database ──────────────────────────────────────────────────────────────────
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps
+*.sql
+*.dump
+backup_*.sql
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ── Operating System ──────────────────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+log/
+*.log.*
+
+# ── Temporary Files ───────────────────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+
+# ── Security & Secrets ────────────────────────────────────────────────────────
+# SSH keys
+*.pem
+*.key
+*.cert
+*.crt
+id_rsa
+id_rsa.pub
+
+# API keys and secrets
+secrets.json
+credentials.json
+service-account.json
+.secrets/
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+.dockerignore
+
+# ── CI/CD ─────────────────────────────────────────────────────────────────────
+.github/workflows/*.local.yml
+
+# ── Project Specific ──────────────────────────────────────────────────────────
+# Test output files
+test_output/
+test_results/
+
+# Backup files
+*.backup
+backup/
+
+# Local configuration overrides
+config.local.py
+settings.local.py
+
+# User-specific files
+.user
+*.user
+
+# Compiled documentation
+docs/_build/
+docs/.doctrees/
+
+# ── Keep These Files ──────────────────────────────────────────────────────────
+# Keep example environment files
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Keep empty directories with .gitkeep
+!**/.gitkeep
+
+# Keep documentation
+!README.md
+!STARTUP.txt
+!*.md
+
+# Keep model architecture files (not weights)
+!ml/models/*/config.json
+!ml/models/*/tokenizer_config.json
+!ml/models/*/vocab.txt
+
+# ── Stitch Design Files (Optional - Remove if needed) ────────────────────────
+# Uncomment to exclude design files from repository
+# stitch_cyberguard_ai_platform/
+# ── Frontend Specific (MISSING IN YOURS) ──────────────────────────────────────
+node_modules/
+frontend/node_modules/
+.next/
+dist/
+build/
+
+# ── Machine Learning / Data Science (CRITICAL FOR YOUR REPO) ──────────────────
+ml/data/
+ml/models/
+*.safetensors
+*.pkl
+*.csv

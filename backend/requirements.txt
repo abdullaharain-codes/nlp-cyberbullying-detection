@@ -1,0 +1,28 @@
+# ============================================================
+# FILE: backend/requirements.txt
+# Install: pip install -r backend/requirements.txt
+# ============================================================
+
+# API framework
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Data validation
+pydantic[email]
+pydantic-settings
+
+# Database
+sqlalchemy[asyncio]
+aiomysql
+alembic
+
+# Auth / Security
+python-jose[cryptography]
+passlib[bcrypt]
+
+# HTTP client
+httpx
+
+# Environment
+python-dotenv
