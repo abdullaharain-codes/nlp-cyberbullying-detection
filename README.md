@@ -716,6 +716,8 @@ For issues, questions, or suggestions:
 
 ---
 
-**Built with ❤️ for a safer internet**
+**Built with ❤️ for a safer internet.**
+
+Developed by **Abdullah**
 
 *CyberGuard AI - Protecting digital spaces through intelligent content moderation*
